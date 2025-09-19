@@ -3,18 +3,20 @@ import 'package:flutter/material.dart';
 void main() {
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Patrick Ivan L. Benablo Flutter Midterm',
+      title: 'Flutter Midterm',
       debugShowCheckedModeBanner: false,
       home: const MidtermHome(),
     );
   }
 }
+
 class MidtermHome extends StatelessWidget {
   const MidtermHome({super.key});
 
@@ -23,101 +25,60 @@ class MidtermHome extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Patrick Ivan L. Benablo"),
-        backgroundColor: Colors.teal, 
-        leading: IconButton( 
-          icon: const Icon(Icons.menu),
-          onPressed: () {},
-        ),
-        actions: [ 
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {},
+        backgroundColor: Colors.teal,
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 16),
+        
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: const [
+              Icon(Icons.star, size: 30),
+              Icon(Icons.favorite, size: 30),
+              Icon(Icons.home, size: 30),
+            ],
           ),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () {},
+          const SizedBox(height: 16),
+        
+          Container(
+            color: Colors.blue,
+            height: 60,
+            margin: const EdgeInsets.all(8),
+            alignment: Alignment.center,
+            child: const Text(
+              "First Container",
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+          
+          Container(
+            color: Colors.green,
+            height: 60,
+            margin: const EdgeInsets.all(8),
+            alignment: Alignment.center,
+            child: const Text(
+              "Second Container",
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Image.network(
+            "https://media.istockphoto.com/id/825383494/photo/business-man-pushing-large-stone-up-to-hill-business-heavy-tasks-and-problems-concept.jpg?s=612x612&w=0&k=20&c=wtqvbQ6OIHitRVDPTtoT_1HKUAOgyqa7YzzTMXqGRaQ=",
+            height: 100,
           ),
         ],
       ),
-
-      
-      body: Padding(
-        padding: const EdgeInsets.all(12.0), 
-        child: Column(
-          children: [
-           
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: const [
-                Icon(Icons.star, color: Colors.orange, size: 40),
-                Icon(Icons.favorite, color: Colors.red, size: 40),
-                Icon(Icons.home, color: Colors.blue, size: 40),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: Column(
-                children: [
-                  
-                  Container(
-                    color: Colors.lightBlue,
-                    margin: const EdgeInsets.all(8),
-                    height: 80,
-                    child: const Center(
-                      child: Text(
-                        "First Container",
-                        style: TextStyle(fontSize: 18, color: Colors.white),
-                      ),
-                    ),
-                  ),
-                  
-                  Container(
-                    color: Colors.green,
-                    margin: const EdgeInsets.all(8),
-                    height: 80,
-                    child: const Center(
-                      child: Text(
-                        "Second Container",
-                        style: TextStyle(fontSize: 18, color: Colors.white),
-                      ),
-                    ),
-                  ),
-                  
-                  const Padding(
-                    padding: EdgeInsets.all(12.0),
-                    child: Text(
-                      "This is a styled Text widget with padding.",
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                  
-                  Image.network(
-                    "https://media.istockphoto.com/id/825383494/photo/business-man-pushing-large-stone-up-to-hill-business-heavy-tasks-and-problems-concept.jpg?s=612x612&w=0&k=20&c=wtqvbQ6OIHitRVDPTtoT_1HKUAOgyqa7YzzTMXqGRaQ=",
-                    height: 100,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-
-      // 4. Bottom Navigation Bar (no state change)
       bottomNavigationBar: BottomNavigationBar(
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: "Profile",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
       ),
     );
   }
 }
+
 
 
 
